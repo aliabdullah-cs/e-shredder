@@ -1,0 +1,23 @@
+[package]
+name = "e-shredder"
+description = "Securely erase a file from an NTFS volume by overwriting its data runs"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "e-shredder"
+path = "src/main.rs"
+
+[dependencies]
+# Raw low-level Windows API bindings, as required by the assignment.
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Storage_FileSystem",
+    "Win32_Security",
+    "Win32_System_IO",
+] }
+# Cryptographically random fill pattern for the overwrite pass.
+rand = "0.8"
+
+[profile.release]
+opt-level = 2
